@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <!-- Reload every 30 s; once this file is removed from the server the app loads again by itself. -->
+  <meta http-equiv="refresh" content="30">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narzędziownia - aktualizacja</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif; background: #f2f2f2; color: #222;
+    }
+    .box {
+      text-align: center; background: #fff; padding: 40px 56px; border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.12); max-width: 520px;
+    }
+    h1 { font-size: 26px; margin: 0 0 12px; }
+    p { font-size: 16px; line-height: 1.5; margin: 6px 0; }
+    .small { color: #777; font-size: 13px; margin-top: 18px; }
+    .spinner {
+      width: 36px; height: 36px; margin: 0 auto 20px; border-radius: 50%;
+      border: 4px solid #ddd; border-top-color: #2185d0; animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner"></div>
+    <h1>Trwa aktualizacja aplikacji</h1>
+    <p>Aplikacja będzie niedostępna przez kilka minut.</p>
+    <p>Strona odświeży się automatycznie, gdy aktualizacja się zakończy.</p>
+    <p class="small">Nie trzeba nic robić - wystarczy zostawić tę kartę otwartą.</p>
+  </div>
+</body>
+</html>
