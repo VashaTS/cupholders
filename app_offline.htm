@@ -9,13 +9,21 @@
   <style>
     html, body { height: 100%; margin: 0; }
     body {
-      display: flex; align-items: center; justify-content: center;
+      display: flex; align-items: center; justify-content: center; overflow-x: hidden;
       font-family: "Segoe UI", Arial, sans-serif; background: #f2f2f2; color: #222;
     }
     .box {
+      position: relative;
       text-align: center; background: #fff; padding: 40px 56px; border-radius: 8px;
       box-shadow: 0 2px 12px rgba(0,0,0,.12); max-width: 520px;
     }
+    /* Santa hat on the top-right corner: the brim lies diagonally across the corner (svg point (88,34)),
+       the tip hangs down outside the right edge. */
+    .hat {
+      position: absolute; top: -34px; right: -72px; width: 160px; height: 180px;
+      pointer-events: none; transform-origin: 88px 34px; animation: sway 4s ease-in-out infinite;
+    }
+    @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     h1 { font-size: 26px; margin: 0 0 12px; }
     p { font-size: 16px; line-height: 1.5; margin: 6px 0; }
     .small { color: #777; font-size: 13px; margin-top: 18px; }
@@ -28,6 +36,25 @@
 </head>
 <body>
   <div class="box">
+    <svg class="hat" viewBox="0 0 160 180" aria-hidden="true">
+      <!-- red body: rises up-right from the brim, flops over and hangs down past the right edge -->
+      <path d="M28 32 C38 -4, 108 -12, 125 28 C136 58, 134 110, 122 160 C116 126, 110 102, 92 94 Z"
+            fill="#d42a2a" stroke="#a51d1d" stroke-width="2" stroke-linejoin="round"/>
+      <!-- fold shading on the hanging part -->
+      <path d="M114 12 C132 40, 130 104, 121 150 C115 120, 109 100, 100 90 Z" fill="#b82222" opacity=".55"/>
+      <!-- white fur brim, diagonal across the corner -->
+      <g transform="rotate(45 58 63)">
+        <rect x="10" y="52" width="96" height="22" rx="11" fill="#fff" stroke="#dcdcdc" stroke-width="2"/>
+        <circle cx="26" cy="60" r="2" fill="#e6e6e6"/>
+        <circle cx="44" cy="66" r="2" fill="#e6e6e6"/>
+        <circle cx="62" cy="59" r="2" fill="#e6e6e6"/>
+        <circle cx="80" cy="66" r="2" fill="#e6e6e6"/>
+        <circle cx="94" cy="60" r="2" fill="#e6e6e6"/>
+      </g>
+      <!-- pompom -->
+      <circle cx="122" cy="164" r="11" fill="#fff" stroke="#dcdcdc" stroke-width="2"/>
+      <circle cx="118" cy="160" r="3" fill="#f0f0f0"/>
+    </svg>
     <div class="spinner"></div>
     <h1>Trwa aktualizacja aplikacji</h1>
     <p>Aplikacja będzie niedostępna przez kilka minut.</p>
